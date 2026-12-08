@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scam Message Analyzer · CyberShield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/studio.css"></head><body data-title="Scam Message Analyzer" data-section="Security analysis" data-desc="Paste a suspicious SMS, WhatsApp or email message to get a risk score and the reasons behind it." data-nav="">
+<header class="topbar" id="topbar"></header>
+<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside><div class="scrim"></div>
+<main class="content" id="content">
+<div class="split">
+<form class="panel" id="scan-form" data-type="message" data-field="text" novalidate>
+<div class="panel__head"><h2>Scam Message input</h2></div>
+<div class="panel__body field"><label for="input">Message text</label><div class="demo-picker" aria-label="Demo messages" role="group"><span>Try a sample</span>
+<button type="button" class="btn btn--ghost btn--sm" data-example="Urgent! Your account will be blocked. Update your KYC and send your OTP immediately.">KYC scam</button>
+<button type="button" class="btn btn--ghost btn--sm" data-example="Work from home doing data entry. Join our Telegram group and pay a registration fee to start.">Job offer</button>
+<button type="button" class="btn btn--ghost btn--sm" data-example="Our project review is on Friday at 10 am. Bring your slides and meet us in the seminar hall.">Class reminder</button></div><textarea class="input" id="input" name="input" placeholder="Paste the full message here"></textarea>
+<div class="field-error" id="field-error" role="alert"></div>
+<div class="actions"><span class="hint" id="counter">0 / 5000</span><div><button type="reset" class="btn btn--ghost">Clear</button><button type="submit" class="btn btn--primary">Analyze</button></div></div></div></form>
+<aside class="panel"><div class="panel__head"><h2>Privacy</h2></div><div class="panel__body"><p>The text you paste is sent to the CyberShield backend for analysis. This page does not save it in your browser. Avoid pasting OTPs, PINs or card numbers.</p></div></aside></div>
+<div id="state"></div>
+</main></div>
+<script type="module" src="js/pages/analyze-page.js"></script></body></html>

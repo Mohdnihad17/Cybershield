@@ -1,0 +1,106 @@
+/* Shared case-review workspace */
+:root {
+  --bg:#000; --bg-2:#101010; --panel:#101010; --field:#080808; --line:#343434;
+  --text:#f3f1eb; --text-2:#b2b0aa; --accent:#edc778; --burgundy:#edc778;
+  --burgundy-hi:#ffe1a4; --r:7px; --topbar:54px;
+}
+body{background:#000}
+.topbar{background:#080808;padding-inline:max(4vw,16px)}
+.logo svg{background:var(--accent);stroke:#252015;border-radius:6px}
+.logo{letter-spacing:-.035em}
+.crumbs,.sidebar,.scrim,.menu-btn{display:none!important}
+.dock{display:flex;align-items:stretch;gap:clamp(8px,2vw,32px);padding-inline:max(4vw,16px);overflow:auto;border-bottom:1px solid var(--line);background:#080808}
+.dock a{position:relative;display:flex;align-items:center;gap:7px;padding:11px 2px;color:var(--text-2);font-size:.85rem;white-space:nowrap}
+.dock a::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .16s}
+.dock a:is([aria-current],:hover,:focus-visible)::after{transform:scaleX(1)}
+.dock a:is([aria-current],:hover){color:var(--text);text-decoration:none}
+.content{max-width:1440px;margin-inline:auto;padding:clamp(24px,3.3vw,54px) max(4vw,16px) 60px;gap:22px}
+.pagehead,.pagehead--hero{display:block;background:none;border:0;border-radius:0;min-height:0;padding:0 0 10px}
+.pagehead--hero::before{content:none}
+.pagehead h1,.pagehead--hero h1{font-size:clamp(2.2rem,4.8vw,4rem);max-width:100%;letter-spacing:-.055em}
+.pagehead p,.pagehead--hero p{margin-top:8px;max-width:66ch;color:var(--text-2)}
+.stats b{font-variant-numeric:tabular-nums;color:var(--text)}
+.stats span,.table th,.nav__label{font:500 .75rem/1.4 ui-monospace,monospace}
+.panel__head{padding:14px 18px}
+#analysis-tools .panel__head h2{font-size:1rem}
+.tools{grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#101010}
+.tools .tool{--tone:var(--accent);display:grid;grid-template-columns:38px 1fr 18px;align-items:center;gap:15px;border:0;border-radius:0;background:transparent;padding:18px;transition:background .2s}
+.tools .tool:nth-child(odd){border-right:1px solid var(--line)}
+.tools .tool:nth-child(n+3){border-top:1px solid var(--line)}
+.tools .tool:is(:hover,:focus-visible){background:#211e17;transform:none}
+.tool svg.module-icon{width:36px;height:36px;padding:8px;border:1px solid #514832;background:#242017;border-radius:6px}
+.tool svg:last-child{position:static;transform:none}
+.tool span{margin-top:1px}
+.btn--primary{color:#201b11}
+#analysis-tools{margin-bottom:4px}
+@media(min-width:980px){
+ body[data-hero] .content{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+ body[data-hero] .content>*{grid-column:1/-1}
+ body[data-hero] .content>section:has(#recent){grid-row:4;grid-column:1}
+ body[data-hero] .content>section:has(#risk-chart){grid-row:4;grid-column:2}
+}
+@media(max-width:620px){
+ .tools{grid-template-columns:1fr}
+ .tools .tool:nth-child(odd){border-right:0}
+ .tools .tool+.tool{border-top:1px solid var(--line)}
+ .dock a{font-size:.8rem}
+ .dock .module-icon{display:none}
+ .dock{gap:18px}
+ .badge span{display:inline}
+}
+form[aria-busy=true]{position:relative;overflow:hidden}
+form[aria-busy=true]::after {
+  content:""; position:absolute; inset:0 auto auto 0; width:36%; height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  animation:scan-track 1.25s ease-in-out infinite; pointer-events:none;
+}
+.finding,.table tbody tr{animation:reveal .45s ease-out both}
+.finding:nth-child(2),.table tbody tr:nth-child(2){animation-delay:.08s}
+.finding:nth-child(3),.table tbody tr:nth-child(3){animation-delay:.16s}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes sweep{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.demo-picker,.phrase-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.demo-picker>span{font-size:.82rem;color:var(--text-2)}
+.phrase-list{margin-top:7px}
+.phrase-list mark{background:#f4ce83;color:#392a10;padding:1px 7px;border-radius:5px;overflow-wrap:anywhere}
+.risk-row{display:grid;grid-template-columns:64px 1fr 36px;gap:12px;align-items:center;padding:7px 0;text-transform:capitalize;color:var(--text)}
+.risk-row i{display:block;background:var(--field);border-radius:8px;overflow:hidden}
+.risk-row b{display:block;height:9px;background:var(--accent);transform-origin:left;animation:grow-bar .5s ease-out both}
+.risk-row:nth-of-type(1) b{background:var(--ok)}.risk-row:nth-of-type(2) b{background:var(--warn)}.risk-row:nth-of-type(3) b{background:var(--high)}.risk-row:nth-of-type(4) b{background:var(--crit)}
+@keyframes grow-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@keyframes scan-track {
+  from { transform:translateX(-100%) }
+  to { transform:translateX(280%) }
+}
+.tools .tool .module-icon,.tools .tool svg:last-child {
+  transition:transform .2s ease,background-color .2s ease;
+}
+.tools .tool:is(:hover,:focus-visible) .module-icon {
+  background:#42351f; transform:rotate(-5deg);
+}
+.tools .tool:is(:hover,:focus-visible) svg:last-child { transform:translateX(3px) }
+.btn:active:not(:disabled) { transform:translateY(1px) }
+.phrase-list mark {
+  background:linear-gradient(to right,#f4ce83 50%,#302a1e 50%) right / 202% 100%;
+  animation:mark-evidence .45s ease-out both;
+}
+.phrase-list mark:nth-child(2) { animation-delay:.09s }
+.phrase-list mark:nth-child(3) { animation-delay:.16s }
+@keyframes mark-evidence {
+  from {background-position:right;color:#faf0cf}
+  to {background-position:left;color:#392a10}
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation:auto }
+  .dock a[aria-current]::after { view-transition-name:active-tab }
+  ::view-transition-group(active-tab) { animation-duration:.22s }
+  ::view-transition-old(root),::view-transition-new(root) { animation-duration:.14s }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phrase-list mark { background:#f4ce83;color:#392a10 }
+  form[aria-busy=true]::after { width:100%;background:var(--accent) }
+}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan History · CyberShield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/studio.css"></head><body data-title="Scan History" data-section="Monitoring" data-desc="Review past scans and how they were classified." data-nav="">
+<header class="topbar" id="topbar"></header>
+<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside><div class="scrim"></div>
+<main class="content" id="content">
+<section class="panel"><div class="stats">
+<div><b id="s-total">—</b><span>Total scans</span></div><div><b id="s-threats">—</b><span>Threats detected</span></div><div><b id="s-safe">—</b><span>Safe results</span></div><div><b id="s-last">—</b><span>Last scan</span></div></div></section>
+<section class="panel"><div class="panel__head"><h2>Risk distribution</h2></div><div class="panel__body" id="dist"><p class="hint">Shown when the backend provides a breakdown by risk level.</p></div></section>
+<section class="panel"><div class="toolbar"><input class="input" type="search" id="q" placeholder="Search input preview" aria-label="Search scans">
+<select class="input" id="filter" aria-label="Filter by type"><option value="">All types</option><option value="message">Message</option><option value="url">URL</option><option value="website">Website</option><option value="password">Password</option></select>
+<select class="input" id="risk" aria-label="Filter by risk"><option value="">All risk levels</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div>
+<div id="history"><p class="empty">Loading…</p></div></section>
+</main></div>
+<script type="module" src="js/pages/history.js"></script></body></html>

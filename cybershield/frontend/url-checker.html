@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL Safety Checker · CyberShield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/studio.css"></head><body data-title="URL Safety Checker" data-section="Security analysis" data-desc="Check a link before you open it." data-nav="">
+<header class="topbar" id="topbar"></header>
+<div class="shell"><aside class="sidebar" id="sidebar" aria-label="Sidebar"></aside><div class="scrim"></div>
+<main class="content" id="content">
+<div class="split">
+<form class="panel" id="scan-form" data-type="url" data-field="url" novalidate>
+<div class="panel__head"><h2>URL Safety input</h2></div>
+<div class="panel__body field"><label for="input">Link to check</label><input class="input" id="input" name="input" type="url" inputmode="url" placeholder="https://example.com/login">
+<div class="field-error" id="field-error" role="alert"></div>
+<div class="actions"><span></span><div><button type="reset" class="btn btn--ghost">Clear</button><button type="submit" class="btn btn--primary">Analyze</button></div></div></div></form>
+<aside class="panel"><div class="panel__head"><h2>Security warning</h2></div><div class="panel__body"><p>Do not open a suspicious link to test it. Paste it here instead. Be extra careful with links in unexpected messages about money, KYC, parcels or prizes.</p></div></aside></div>
+<div id="state"></div>
+</main></div>
+<script type="module" src="js/pages/analyze-page.js"></script></body></html>
